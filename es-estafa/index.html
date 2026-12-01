@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es estafa? Analizá un mensaje sospechoso gratis · Facundo Urbano</title>
+<meta name="description" content="Pegá el mensaje de WhatsApp, SMS o mail que te llegó y te marcamos las señales de estafa en segundos. Gratis, sin registrarte y sin guardar nada.">
+<meta property="og:title" content="¿Es estafa? Analizá un mensaje sospechoso gratis">
+<meta property="og:description" content="Pegá el mensaje que te llegó y mirá las señales de estafa en segundos. Gratis y sin guardar nada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1729;--card:#16213a;--card2:#1c2a47;--ink:#f1f5f9;--muted:#94a3b8;--line:#263552;--brand:#22d3ee;--brand-ink:#04121a;--red:#f87171;--amber:#fbbf24;--green:#34d399}
+@media (prefers-color-scheme: light){:root{--bg:#f5f7fa;--card:#fff;--card2:#f1f5f9;--ink:#0f1729;--muted:#5b6678;--line:#e2e8f0;--brand:#0891b2;--brand-ink:#fff;--red:#dc2626;--amber:#b45309;--green:#059669}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:36px 16px 56px}
+h1{font:700 32px "Space Grotesk",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+textarea{width:100%;min-height:150px;resize:vertical;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Inter,sans-serif}
+textarea:focus{outline:none;border-color:var(--brand)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button,.btn{appearance:none;border:0;border-radius:12px;padding:13px 18px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.primary{background:var(--brand);color:var(--brand-ink)}
+.ghost{background:var(--card2);color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+#res{margin-top:24px;display:none}
+.verdict{border-radius:16px;padding:18px;border:1.5px solid var(--line);background:var(--card)}
+.verdict h2{font:700 22px "Space Grotesk",sans-serif;margin:0 0 4px}
+.alto{border-color:var(--red)}.alto h2{color:var(--red)}
+.medio{border-color:var(--amber)}.medio h2{color:var(--amber)}
+.bajo{border-color:var(--green)}.bajo h2{color:var(--green)}
+ul{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
+.box{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h3{margin:0 0 6px;font-size:16px}
+.cta{margin-top:16px;background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:18px}
+.cta a{color:inherit;font-weight:700}
+.ex{font-size:13px;color:var(--brand);background:none;padding:0;text-decoration:underline}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:36px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>¿Es estafa? 🔍</h1>
+<p class="lead">Pegá el mensaje de WhatsApp, SMS o mail que te llegó y te marco las señales de estafa en segundos. Gratis y sin registrarte.</p>
+
+<textarea id="msg" placeholder="Ej.: Hola ma, cambié de número. Necesito que me transfieras urgente, te paso el alias..."></textarea>
+<div class="row">
+<button class="primary" id="go">Analizar mensaje</button>
+<button class="ghost" id="clear">Borrar</button>
+</div>
+<p class="note">🔒 El análisis se hace en tu celular o tu compu. El mensaje no se envía ni se guarda en ningún lado. <button class="ex" id="ej">Probar con un ejemplo</button></p>
+
+<div id="res">
+<div class="verdict" id="verdict"><h2 id="vt"></h2><div id="vd"></div><ul id="signals"></ul></div>
+<div class="box"><h3>Qué hacer ahora</h3><ul id="todo"></ul></div>
+<div class="cta">📕 <b>¿Ya caíste o te robaron una cuenta?</b> En mi libro <a href="https://a.co/d/0081SjIe" target="_blank" rel="noopener">"Me hackearon, ¿y ahora?"</a> está el paso a paso de las primeras 24 horas.<br><br>✅ ¿Querés evitar que te pase? <a href="../checklist/">Bajate la checklist gratis</a> con 10 medidas que llevan 20 minutos.</div>
+<div class="row"><a class="btn ghost" id="share" target="_blank" rel="noopener">📲 Compartir esta herramienta por WhatsApp</a></div>
+</div>
+
+<div class="box" style="margin-top:28px">
+<h3>Importante</h3>
+<p class="note" style="margin:0">Esta herramienta busca señales típicas de estafa, pero no es infalible: un mensaje sin señales también puede ser falso. Ante la duda, no toques links, no pases códigos y comunicate vos con la empresa o la persona por un canal que ya conozcas.</p>
+</div>
+
+<footer>Hecho por <a href="../">Facundo Urbano</a> · Técnico Superior en Seguridad Informática · +20 años en IT</footer>
+</div>
+
+<script>
+const R = [
+ {w:3, t:'Te piden un código, una clave o un PIN', d:'Ninguna empresa, banco ni WhatsApp te pide códigos por mensaje. Con ese código te roban la cuenta.', re:/(c[oó]digo|clave|contrase[nñ]a|pin\b|token|c[oó]digo de verificaci[oó]n|6 d[ií]gitos)/i, need:/(pas[aá]|mand[aá]|envi[aá]|d[ií]ctame|decime|d[ií]game|d[ií]gamelo|compart|confirm|lleg|ingres|reactiv)/i},
+ {w:3, t:'Te piden plata o una transferencia', d:'Pedir que transfieras, aunque sea poco, es la señal más clara de estafa.', re:/(transfer|alias|cbu|cvu|deposit|abon[aá]|pag[aá]|se[nñ]a|giro|mercado ?pago|\$ ?\d)/i},
+ {w:3, t:'"Cambié de número"', d:'Es la estafa más común por WhatsApp: se hacen pasar por un familiar. Llamá al número de siempre.', re:/(cambi[eé] (de )?n[uú]mero|nuevo n[uú]mero|agend[aá]me|este es mi nuevo)/i},
+ {w:2, t:'Te apuran o te presionan', d:'La urgencia es para que no pienses. Lo importante nunca se resuelve en 10 minutos por chat.', re:/(urgente|ya mismo|ahora mismo|hoy mismo|antes de las|[uú]ltimo aviso|se (va a )?bloque|ser[aá] (bloquead|suspendid|devuelt)|caduca|vence hoy|inmediat)/i},
+ {w:2, t:'Tiene un link', d:'Los links en mensajes inesperados suelen llevar a páginas falsas que copian a la original.', re:/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|ar|net|info|top|xyz|site|online|link|ly|me|co)\b)/i},
+ {w:2, t:'Premio, sorteo o regalo', d:'Si no participaste, no ganaste. Y ningún premio real te pide pagar el envío.', re:/(ganaste|ganador|premio|sorteo|regalo|gratis|bono|beneficio|reintegro|cup[oó]n)/i},
+ {w:2, t:'Se hacen pasar por un banco u organismo', d:'Los bancos, ANSES, ARCA o el Correo no te escriben por WhatsApp para pedirte datos.', re:/(banco|anses|arca|afip|correo|andreani|soporte|seguridad|ciberseguridad|whatsapp|mercado libre|mercado pago|homebanking|home banking)/i},
+ {w:2, t:'Te piden datos personales', d:'DNI, número de tarjeta o datos de tu cuenta solo se cargan en la web oficial, nunca por chat.', re:/(dni|tarjeta|vencimiento|cvv|c[oó]digo de seguridad|datos personales|valid[aá] tus datos|actualiz[aá] tus datos|verific[aá] tu (cuenta|identidad))/i},
+ {w:1, t:'Problema con un paquete o envío', d:'Los avisos de paquetes retenidos son un clásico en épocas de compras.', re:/(paquete|env[ií]o|entrega|retenid|aduana|reprogram)/i},
+ {w:1, t:'Trabajo fácil o ganancia rápida', d:'Si te piden pagar para trabajar o prometen ganar mucho fácil, es estafa.', re:/(trabajo desde casa|ganar dinero|ingreso extra|inversi[oó]n|invert|rendimiento|cripto|duplic)/i},
+ {w:1, t:'Te escriben por error', d:'"Te mandé un código por error" o "te transferí por error" son trampas conocidas.', re:/(por error|me equivoqu[eé])/i},
+];
+const TODO = {
+ alto:['No respondas, no toques ningún link y no pases ningún código.','Si dice ser un familiar, llamalo al número de siempre.','Si dice ser un banco o empresa, comunicate vos por la app oficial o el número de atrás de tu tarjeta.','Bloqueá y denunciá el número desde el mismo chat.'],
+ medio:['No toques links ni pases datos hasta confirmar.','Verificá con la persona o la empresa por otro canal que ya conozcas.','Si te apuran, desconfiá más todavía.'],
+ bajo:['No encontré señales típicas, pero eso no garantiza que sea real.','Si te piden algo inesperado, verificá por otro canal antes de hacerlo.']
+};
+function analyze(txt){
+ const s=[]; let score=0;
+ for(const r of R){ if(r.re.test(txt) && (!r.need || r.need.test(txt))){ s.push(r); score+=r.w; } }
+ const lvl = score>=4 ? 'alto' : score>=2 ? 'medio' : 'bajo';
+ return {s,score,lvl};
+}
+const $=id=>document.getElementById(id);
+function run(){
+ const txt=$('msg').value.trim();
+ if(txt.length<8){ $('msg').focus(); return; }
+ const {s,lvl}=analyze(txt);
+ const v=$('verdict'); v.className='verdict '+lvl;
+ $('vt').textContent = lvl==='alto'?'🚨 Riesgo alto de estafa': lvl==='medio'?'⚠️ Riesgo medio: tené cuidado':'✅ No encontré señales típicas';
+ $('vd').textContent = s.length ? 'Encontré '+s.length+(s.length===1?' señal':' señales')+' de alarma:' : 'Igual, tené en cuenta lo de abajo.';
+ $('signals').innerHTML = s.map(r=>'<li><b>'+r.t+'.</b> '+r.d+'</li>').join('');
+ $('todo').innerHTML = TODO[lvl].map(t=>'<li>'+t+'</li>').join('');
+ $('res').style.display='block';
+ $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('go').onclick=run;
+$('clear').onclick=()=>{ $('msg').value=''; $('res').style.display='none'; $('msg').focus(); };
+$('ej').onclick=()=>{ $('msg').value='Hola ma! Cambié de número, agendame este 😊 Necesito que me hagas una transferencia urgente de $180.000, después te explico. Te paso el alias: hijo.pago.mp'; run(); };
+const shareText='¿Te llegó un mensaje raro? Pegalo acá y te dice si tiene señales de estafa (gratis): '+location.href;
+$('share').href='https://wa.me/?text='+encodeURIComponent(shareText);
+</script>
+</body>
+</html>
